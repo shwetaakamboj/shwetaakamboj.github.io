@@ -4,9 +4,10 @@ SAP certified SuccessFactors Learning specialist based in Gurugram, India. 14+ y
 
 **Live site:** https://shwetaakamboj.github.io/
 
-## What's here
-- **Portfolio home** – LMS administration, assignment automation, compliance and audit readiness, reporting and selected work at Agilent Technologies
-- **[Learning design case study](https://shwetaakamboj.github.io/blooms-lms-admin-onboarding.html)** – onboarding new LMS admins using Bloom's Taxonomy, with objectives, activities, assessments and a self-check quiz
+## Projects
+- **[New Hire Programme: one 60-day journey](https://shwetaakamboj.github.io/new-hire-programme-case-study.html)** – end-to-end case study (TNA, ADDIE, Bloom's, Kirkpatrick): scattered onboarding training turned into one programme with 95% completion and 100% adoption
+- **[LMS governance checklist](https://shwetaakamboj.github.io/lms-governance-checklist.html)** – 15 practical checks across access, content, assignment rules, records, change control and compliance
+- **[Onboarding new LMS admins](https://shwetaakamboj.github.io/blooms-lms-admin-onboarding.html)** – Bloom's Taxonomy learning design with a self-check quiz
 
 ## Contact
 Open to full-time Learning Technology and Learning Operations roles in Gurgaon / Delhi NCR. Immediate joiner.

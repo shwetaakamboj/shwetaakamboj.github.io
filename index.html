@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shweta Kamboj – Learning Technologist Portfolio</title>
+<title>Shweta Kamboj – Learning Consultant Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,6 +47,13 @@ header{padding:56px 0 40px}
 .status{margin-top:12px;font-size:.95rem;color:var(--ink-2)}
 .status b{color:var(--ink)}
  
+/* Hero video */
+.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.video-card video{display:block;width:100%;aspect-ratio:1/1;border-radius:10px;background:#0d192b}
+.video-card p{font-family:var(--display);font-weight:600;font-size:.95rem;margin:10px 4px 2px}
+.video-card span{display:block;font-size:.85rem;color:var(--ink-2);margin:0 4px}
+ 
 /* Cards */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 .grid.two{grid-template-columns:repeat(2,1fr)}
@@ -83,6 +90,8 @@ dl.terms dd{margin:0;color:var(--ink-2)}
 footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px solid var(--line)}
  
 @media screen and (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .video-card{max-width:420px}
   .grid,.grid.two{grid-template-columns:1fr}
   h1{font-size:2.1rem}
   dl.terms{grid-template-columns:1fr}
@@ -97,6 +106,8 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
   header{padding:0 0 16px}
   section{padding:18px 0}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .video-card{display:none}
+  .hero-grid{grid-template-columns:1fr}
   .card,.why li,tr,dl.terms{break-inside:avoid;page-break-inside:avoid}
   h2,.eyebrow{break-after:avoid;page-break-after:avoid}
 }
@@ -105,7 +116,9 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
 <body>
  
 <header class="wrap hero">
-  <div class="eyebrow">SAP SuccessFactors Learning Technology Enthusiast · Gurugram</div>
+ <div class="hero-grid">
+ <div>
+  <div class="eyebrow">Learning Consultant · Gurugram</div>
   <h1>Shweta Kamboj</h1>
   <p class="lede">I help companies run SAP SuccessFactors Learning well, so the right people get the right training on time, compliance reaches 100%, and audit records are ready the day someone asks for them.</p>
   <ul class="chips" aria-label="Core skills">
@@ -118,6 +131,16 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
   </ul>
   <a class="cta" href="mailto:shwetaakamboj@gmail.com?subject=LMS%20role%20or%20project">Email me about your LMS</a>
   <p class="status"><b>Open to full-time roles</b> · On-site, hybrid or remote · Immediate Joiner</p>
+ </div>
+ <figure class="video-card" style="margin:0">
+  <video controls playsinline preload="none" poster="video-poster.jpg" aria-label="Shweta Kamboj video introduction">
+   <source src="video-resume.mp4" type="video/mp4">
+   Your browser can't play this video. <a href="video-resume.mp4">Download it here</a>.
+  </video>
+  <p>Meet me in 90 seconds</p>
+  <span>My story, my impact, and why I'm back in Learning</span>
+ </figure>
+ </div>
 </header>
  
 <section class="wrap" id="services">
@@ -128,7 +151,7 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
     <article class="card">
       <h3>LMS administration and support</h3>
       <p>Day-to-day running of SuccessFactors Learning: catalog, items, curricula, programs, users, data quality and admin queries.</p>
-      <p class="proof">Ran the LMS for Agilent Technologies' global workforce for over three years.</p>
+      <p class="proof">Ran the LMS for Agilent Technologies' 17,000+ global workforce for over three years.</p>
     </article>
     <article class="card">
       <h3>Assignment automation</h3>
@@ -160,12 +183,12 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
  
 <section class="wrap" id="why">
   <div class="eyebrow">Why work with me</div>
-  <h2>A Learning Technology Enthusiast who understands the business side</h2>
+  <h2>A Learning Consultant who understands the business side</h2>
   <ul class="why">
     <li><b>SAP certified</b> in SuccessFactors Learning Management, plus SAP SuccessFactors Learning Expert (SFX) 2022.</li>
     <li><b>Regulated-industry experience:</b> FDA inspections, GxP testing and audit-ready training records at Agilent Technologies.</li>
-    <li><b>HR background:</b> as a former Talent Acquisition Partner and HR professional, I understand people processes from the business side, not just the system side.</li>
-    <li><b>Recognised results:</b> ranked #1 performer in 2022 and 2024, and the "Special Unit" award for transforming learning through digital innovation.</li>
+    <li><b>The full picture:</b> as India Staffing Lead I saw what a skill gap costs. Hiring brings capability in, but learning is what builds it, so I understand people processes from the business side, not just the system side.</li>
+    <li><b>Recognised results:</b> ranked #1 for performance in 2022 and 2024; Global Operations Special Unit Award ("Streamliner") for transforming learning through digital innovation; Star Team Award six times.</li>
     <li><b>Clear documentation:</b> SOPs, knowledge bases and admin curricula that outlast the project.</li>
   </ul>
 </section>
@@ -235,12 +258,12 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
     <table>
       <thead><tr><th>Organisation</th><th>Role</th><th>Period</th></tr></thead>
       <tbody>
-        <tr><td>Agilent Technologies</td><td>Total tenure</td><td class="period">2019 – 2026</td></tr>
-        <tr><td>Agilent Technologies</td><td>India Staffing Lead</td><td class="period">2024 – 2026</td></tr>
-        <tr><td>Agilent Technologies</td><td>LMS Global Training Consultant (SAP SuccessFactors Learning)</td><td class="period">2020 – 2024</td></tr>
-        <tr><td>Agilent Technologies</td><td>Staffing Manager</td><td class="period">2020</td></tr>
-        <tr><td>HCL</td><td>Senior HR Executive</td><td class="period">2015 – 2018</td></tr>
-        <tr><td>CSSRI-ICAR</td><td>Research Associate</td><td class="period">2009 – 2014</td></tr>
+        <tr><td>Agilent Technologies International</td><td>India Staffing Lead</td><td class="period">Apr 2024 – Nov 2026</td></tr>
+        <tr><td>Agilent Technologies International</td><td>LMS Global Training Consultant (SAP SuccessFactors Learning)</td><td class="period">Dec 2020 – Apr 2024</td></tr>
+        <tr><td>Myndsolutions (deployed at Agilent Technologies)</td><td>Senior HR Representative</td><td class="period">Mar 2020 – Dec 2020</td></tr>
+        <tr><td>SAR (deployed at Agilent Technologies)</td><td>Assistant Manager-HR</td><td class="period">Dec 2019 – Mar 2020</td></tr>
+        <tr><td>HCL</td><td>Senior HR Executive</td><td class="period">Mar 2015 – Nov 2018</td></tr>
+        <tr><td>CSSRI</td><td>Research Associate</td><td class="period">Dec 2009 – Mar 2014</td></tr>
       </tbody>
     </table>
   </div>
@@ -253,10 +276,11 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
     <div class="card cert"><span class="tag">SAP Certified</span><h3>SAP SuccessFactors Learning Management</h3><p>Certified Application Associate</p></div>
     <div class="card cert"><span class="tag">SAP</span><h3>SuccessFactors Learning Expert (SFX)</h3><p>Product Knowledge 2022</p></div>
     <div class="card cert"><span class="tag">University of Michigan</span><h3>Learning Experience Design</h3><p>Certificate</p></div>
-    <div class="card cert"><span class="tag">LinkedIn</span><h3>Designing the Learner's Journey-Instructional Design</h3><p>Certificate</p></div>
+    <div class="card cert"><span class="tag">LinkedIn</span><h3>Designing the Learner's Journey</h3><p>Certificate, 2026</p></div>
+    <div class="card cert"><span class="tag">LinkedIn</span><h3>Foundations of Learning Management Systems</h3><p>Certificate</p></div>
     <div class="card cert"><span class="tag">IIM Rohtak</span><h3>HR Analytics</h3><p>Including a Talent Metrics project</p></div>
   </div>
-  <p class="lede" style="margin-top:16px;font-size:.95rem">MCA · MBA (Human Resources) · B.Sc. (Computers)</p>
+  <p class="lede" style="margin-top:16px;font-size:.95rem">MBA (HR), IGNOU · MCA, Kurukshetra University · B.Sc. Computer Science, Kurukshetra University</p>
 </section>
  
 <section class="wrap" id="terms">
@@ -264,7 +288,7 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
   <h2>Simple and clear from day one</h2>
   <dl class="terms">
     <dt>Engagement</dt><dd>Full-time role</dd>
-    <dt>Location</dt><dd>Gurugram: on-site, hybrid or remote</dd>
+    <dt>Location</dt><dd>Gurugram or Delhi NCR (on-site or hybrid), or remote</dd>
     <dt>Availability</dt><dd>Can start immediately</dd>
     
   </dl>
@@ -272,15 +296,14 @@ footer{padding:28px 0 48px;color:var(--ink-2);font-size:.9rem;border-top:1px sol
  
 <section class="wrap final" id="contact">
   <div class="eyebrow">Get in touch</div>
-  <h2>Hiring for Learning Technology or Learning Operations in Gurgaon?</h2>
-  <p class="lede">I'm an immediate joiner, open to full-time Learning Technology and Learning Operations roles in Gurgaon and Delhi NCR.</p>
-  <p>Happy to connect with you for a quick chat</p>
+  <h2>Hiring for Learning Technology, LMS or L&amp;D Operations?</h2>
+  <p class="lede">I'm an immediate joiner, open to full-time Learning Technology, LMS and L&amp;D Operations roles in Gurugram, Delhi NCR or remote.</p>
+  <p>Happy to connect for a quick chat.</p>
   <a class="cta" href="mailto:shwetaakamboj@gmail.com?subject=LMS%20role%20or%20project">Email me</a>
   <span class="email">shwetaakamboj@gmail.com</span>
 </section>
  
-<footer class="wrap">© 2026 Shweta Kamboj · SAP SuccessFactors Learning Technology Enthusiast</footer>
+<footer class="wrap">© 2026 Shweta Kamboj · Learning Consultant · <a href="https://www.linkedin.com/in/shwetakamboj/">LinkedIn</a></footer>
  
 </body>
 </html>
- 

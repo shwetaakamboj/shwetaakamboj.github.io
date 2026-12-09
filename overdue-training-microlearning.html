@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clear Your Team's Overdue Training – 5-Minute Microlearning | Shweta Kamboj</title>
+<meta name="description" content="A 5-minute interactive microlearning module for people managers, designed by Shweta Kamboj using action mapping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#132a33; --ink-2:#4a5c63; --line:#dde4e7;
+  --accent:#0b6e72; --accent-ink:#ffffff; --accent-soft:#e2f1f1; --gold:#b9852b; --gold-soft:#f7eedd;
+  --good:#2e7d4f; --good-soft:#e7f4ec; --bad:#b23a3a; --bad-soft:#fbeaea; --warn:#9a6a12; --warn-soft:#fbf1dc;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1a1e; --surface:#16252b; --ink:#e8eff1; --ink-2:#a9bac0; --line:#2a3d44;
+    --accent:#4cc2c4; --accent-ink:#0f1a1e; --accent-soft:#183a3d; --gold:#d6a656; --gold-soft:#3a2f1c;
+    --good:#6fcf97; --good-soft:#1c3a2a; --bad:#eb8a8a; --bad-soft:#3d2222; --warn:#e5b45c; --warn-soft:#3a2f1c;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--accent)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:.92rem;color:var(--ink-2)}
+.topbar a{text-decoration:none;font-weight:600}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:2.1rem;margin:6px 0 12px}
+h2{font-size:1.45rem;margin:4px 0 10px}
+p{margin:0 0 12px}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+.player{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px}
+.progress{height:6px;background:var(--line)}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;padding:12px 24px 0;font-size:.85rem;color:var(--ink-2)}
+.screen{display:none;padding:18px 24px 8px;min-height:430px}
+.screen.active{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.screen.active{animation:none}.progress div{transition:none}}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:16px 24px 22px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:8px;padding:11px 20px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.email{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:10px;padding:14px 16px;margin:16px 0;background:var(--bg)}
+.email .from{font-size:.85rem;color:var(--ink-2)}
+.email .subj{font-weight:700;margin-top:2px}
+.goals{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.goals li{padding-left:28px;position:relative}
+.goals li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.tile .ic{font-size:1.5rem}
+.tile h3{font-size:1rem;margin:6px 0 4px}
+.tile p{font-size:.93rem;color:var(--ink-2);margin:0}
+
+.report{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.report-head{display:flex;justify-content:space-between;background:var(--accent-soft);padding:10px 14px;font-size:.88rem;font-weight:600}
+.row{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:10px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:0;border-top:1px solid var(--line);padding:12px 14px;cursor:pointer;font-size:.95rem}
+.row:hover{background:var(--accent-soft)}
+.row.hit{background:var(--good-soft);box-shadow:inset 4px 0 0 var(--good)}
+.row.miss{background:var(--warn-soft);box-shadow:inset 4px 0 0 var(--warn)}
+.row .name{font-weight:600}
+.row .due{color:var(--ink-2)}
+.thead{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:10px;padding:8px 14px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);background:var(--surface)}
+.fb{margin-top:12px;min-height:1.6em;font-size:.95rem}
+.fb.good{color:var(--good)} .fb.warn{color:var(--warn)} .fb.bad{color:var(--bad)}
+
+.moves{display:grid;gap:12px;margin-top:12px}
+.move{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.move > button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;color:var(--ink);padding:14px 16px;cursor:pointer}
+.move .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.move .t{font-weight:700}
+.move .s{font-size:.92rem;color:var(--ink-2)}
+.move .chev{margin-left:auto;color:var(--ink-2);transition:transform .2s}
+.move.open .chev{transform:rotate(90deg)}
+.move .more{display:none;padding:0 16px 16px 64px;font-size:.95rem}
+.move.open .more{display:block}
+.quote{background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;margin-top:6px}
+
+.scenario{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 14px}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:#fff}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.partial{border-color:var(--warn);background:var(--warn-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.95rem}
+.explain.show{display:block}
+
+.score{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--accent)}
+.recap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.recap div{border-radius:12px;padding:14px;background:var(--bg);border:1px solid var(--line)}
+.recap b{display:block;font-family:var(--display);margin-bottom:4px}
+.recap .never{border-color:var(--bad);background:var(--bad-soft)}
+
+.note{font-size:.88rem;color:var(--ink-2)}
+footer{padding:10px 0 40px;font-size:.88rem;color:var(--ink-2)}
+@media (max-width:680px){
+  h1{font-size:1.7rem}
+  .tiles,.recap{grid-template-columns:1fr}
+  .row,.thead{grid-template-columns:1fr 1.2fr .9fr;font-size:.88rem}
+  .screen{padding:16px 16px 8px}
+  .nav{padding:14px 16px 18px}
+  .move .more{padding-left:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="https://shwetaakamboj.github.io/">&larr; Back to portfolio</a>
+    <a href="storyboarding.html">See its storyboard &amp; job aid &rarr;</a>
+  </div>
+
+  <div class="player" id="player">
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="meta"><span>Microlearning · about 5 minutes · for people managers</span><span id="count" aria-live="polite"></span></div>
+
+    <!-- 0: Hook -->
+    <section class="screen" data-title="Start">
+      <p class="eyebrow">Monday, 9:02 AM</p>
+      <h1>Clear your team's overdue training</h1>
+      <div class="email" role="note">
+        <div class="from">From: Learning System &lt;no-reply&gt;</div>
+        <div class="subj">Action needed: 3 members of your team have overdue mandatory training</div>
+      </div>
+      <p>Sound familiar? In the next 5 minutes you will:</p>
+      <ul class="goals">
+        <li>Find who is overdue in your team report</li>
+        <li>Pick the right move for each person</li>
+        <li>Avoid the one shortcut that creates an audit problem</li>
+      </ul>
+    </section>
+
+    <!-- 1: Why -->
+    <section class="screen" data-title="Why it matters">
+      <p class="eyebrow">Why it matters</p>
+      <h2>Overdue training isn't just a red number</h2>
+      <p>For mandatory training, especially in regulated companies, "overdue" has real consequences.</p>
+      <div class="tiles">
+        <div class="tile"><div class="ic" aria-hidden="true">🔒</div><h3>Access</h3><p>Some roles lose system access until the required training is complete.</p></div>
+        <div class="tile"><div class="ic" aria-hidden="true">📋</div><h3>Audits</h3><p>Overdue training on a regulated procedure can become an audit finding.</p></div>
+        <div class="tile"><div class="ic" aria-hidden="true">👤</div><h3>You</h3><p>Team completion usually sits on the manager's dashboard, not only the employee's.</p></div>
+      </div>
+    </section>
+
+    <!-- 2: Find -->
+    <section class="screen" data-title="Find" data-gate="find">
+      <p class="eyebrow">Move 1 · Find</p>
+      <h2>Who is actually overdue?</h2>
+      <p>Today is <b>8 December</b>. Tap <b>every person who is overdue</b>. Look at the due dates, not the names.</p>
+      <div class="report" role="group" aria-label="My team training status">
+        <div class="report-head"><span>My Team › Training status</span><span>Today: 8 Dec</span></div>
+        <div class="thead" aria-hidden="true"><span>Employee</span><span>Training</span><span>Due / status</span></div>
+        <button class="row" data-od="0" type="button"><span class="name">Ananya Rao</span><span>Code of Conduct 2026</span><span class="due">Due 15 Jan</span></button>
+        <button class="row" data-od="1" type="button"><span class="name">Ravi Menon</span><span>Data Privacy Essentials</span><span class="due">Due 26 Nov</span></button>
+        <button class="row" data-od="1" type="button"><span class="name">Priya Nair</span><span>Information Security Basics</span><span class="due">Due 30 Nov</span></button>
+        <button class="row" data-od="0" type="button"><span class="name">Karan Gill</span><span>Anti-Bribery</span><span class="due">Completed 3 Dec</span></button>
+        <button class="row" data-od="1" type="button"><span class="name">Meera Joshi</span><span>Data Privacy Essentials</span><span class="due">Due 2 Dec</span></button>
+        <button class="row" data-od="0" type="button"><span class="name">Arjun Sethi</span><span>Safety Induction</span><span class="due">Due 20 Dec</span></button>
+      </div>
+      <p class="fb" id="findFb" aria-live="polite"></p>
+    </section>
+
+    <!-- 3: Act -->
+    <section class="screen" data-title="Act">
+      <p class="eyebrow">Move 2 · Act</p>
+      <h2>Three moves that get training done</h2>
+      <p>Tap each move to see it in action.</p>
+      <div class="moves">
+        <div class="move"><button type="button" aria-expanded="false"><span class="num">1</span><span><span class="t">Nudge personally</span><br><span class="s">People skim system reminders. A line from you gets read.</span></span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="more">Keep it short, specific and kind:<div class="quote">"Hi Ravi, your Data Privacy course is 12 days overdue. Can you finish it by Thursday? It takes about 30 minutes."</div></div></div>
+        <div class="move"><button type="button" aria-expanded="false"><span class="num">2</span><span><span class="t">Make time</span><br><span class="s">"I'm too busy" is the most common reason. Remove it.</span></span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="more">Block 30 minutes in their calendar this week and protect it. Then check in on Friday. You've just shown the training matters to <i>you</i>.</div></div>
+        <div class="move"><button type="button" aria-expanded="false"><span class="num">3</span><span><span class="t">Remove blockers</span><br><span class="s">Can't find it? Error on launch? That's a support issue.</span></span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="more">Ask for a screenshot and raise a support ticket with the course name. <b>Never</b> ask anyone to mark it complete for them: training records must show real completion, and auditors check.</div></div>
+      </div>
+    </section>
+
+    <!-- 4: Practice 1 -->
+    <section class="screen" data-title="Practice 1" data-gate="q">
+      <p class="eyebrow">Practice · 1 of 2</p>
+      <h2>Ravi can't find his course</h2>
+      <div class="scenario"><div class="avatar" style="background:#3f7ca3">RM</div><div><b>Ravi Menon</b> · 12 days overdue<br>"I looked everywhere, the Data Privacy course isn't in my learning plan. Can you just get it marked complete? I did a similar one last year."</div></div>
+      <p><b>What do you do?</b></p>
+      <div class="opts" data-q="0"></div>
+      <div class="explain" aria-live="polite"></div>
+    </section>
+
+    <!-- 5: Practice 2 -->
+    <section class="screen" data-title="Practice 2" data-gate="q">
+      <p class="eyebrow">Practice · 2 of 2</p>
+      <h2>Priya is buried in a deadline</h2>
+      <div class="scenario"><div class="avatar" style="background:#a8532f">PN</div><div><b>Priya Nair</b> · 8 days overdue<br>"The client deadline is this week. I'll do the security course next month, promise."</div></div>
+      <p><b>What do you do?</b></p>
+      <div class="opts" data-q="1"></div>
+      <div class="explain" aria-live="polite"></div>
+    </section>
+
+    <!-- 6: Wrap -->
+    <section class="screen" data-title="Done">
+      <p class="eyebrow">Done · your takeaway</p>
+      <h2>You scored <span class="score" id="final">0</span> <span class="note">/ 2 scenarios</span></h2>
+      <div class="recap">
+        <div><b>Find</b>Check your team report every Monday. Compare due dates with today.</div>
+        <div><b>Act</b>Nudge personally, make time, remove blockers.</div>
+        <div class="never"><b>Never</b>Ask for training to be marked complete. Records must be real.</div>
+      </div>
+      <p class="note">Next step: keep the one-page manager job aid next to your team report.</p>
+      <button class="btn ghost" id="restart" type="button">Start again</button>
+    </section>
+
+    <div class="nav">
+      <button class="btn ghost" id="back" type="button">Back</button>
+      <button class="btn primary" id="next" type="button">Start</button>
+    </div>
+  </div>
+
+  <footer>Sample learning module designed and built by Shweta Kamboj. The team, names and data are fictional.</footer>
+</div>
+
+<script>
+const questions = [
+  { options: [
+      { t: "Ask the LMS team to mark it complete, since he did a similar course last year.", k: "wrong",
+        why: "This is the shortcut that creates an audit problem. A record must show that Ravi completed this course, not a similar one. If an auditor asks, a manually marked completion is hard to defend." },
+      { t: "Tell him to search the catalogue again and sort it out himself.", k: "partial",
+        why: "Better than marking it complete, but he has already tried. If it's missing from his plan, it may be an assignment issue that only the LMS team can fix." },
+      { t: "Ask for a screenshot, raise a support ticket with the course name, and agree a new finish date with him.", k: "correct",
+        why: "Exactly right. You remove the blocker through the proper channel, and the record stays real. Agreeing a date keeps him accountable." },
+      { t: "Do nothing. The system will keep sending reminders.", k: "wrong",
+        why: "Reminders are already failing: he can't find the course. Waiting just adds more overdue days." }
+    ]},
+  { options: [
+      { t: "Ask the LMS team to push her due date to next month.", k: "partial",
+        why: "Extensions usually need an approved reason, and a busy week rarely qualifies for mandatory training. Use this only if your company's policy allows it." },
+      { t: "Block 30 minutes in her calendar this week and check in on Friday.", k: "correct",
+        why: "Right. Time is her real blocker, so you remove it. Thirty protected minutes beats a month of promises." },
+      { t: "Escalate to HR straight away.", k: "wrong",
+        why: "Too early. She hasn't refused; she's overloaded. Escalation damages trust when a simple fix exists." },
+      { t: "Let it go. The client comes first.", k: "wrong",
+        why: "Mandatory training is mandatory. Waiting a month means more overdue days on your team's record." }
+    ]}
+];
+
+const screens = [...document.querySelectorAll(".screen")];
+const bar = document.getElementById("bar"), count = document.getElementById("count");
+const back = document.getElementById("back"), next = document.getElementById("next");
+let i = 0, found = 0, answered = [null, null];
+
+function gateOpen(s){
+  const g = s.dataset.gate;
+  if (g === "find") return found === 3;
+  if (g === "q") return answered[+s.querySelector(".opts").dataset.q] !== null;
+  return true;
+}
+function show(n){
+  i = n;
+  screens.forEach((s, k) => s.classList.toggle("active", k === i));
+  bar.style.width = (i / (screens.length - 1) * 100) + "%";
+  count.textContent = i === 0 ? "" : "Screen " + i + " of " + (screens.length - 1);
+  back.style.visibility = i === 0 || i === screens.length - 1 ? "hidden" : "visible";
+  document.querySelector(".nav").style.display = i === screens.length - 1 ? "none" : "";
+  next.textContent = i === 0 ? "Start" : (i === screens.length - 2 ? "See my result" : "Next");
+  next.disabled = !gateOpen(screens[i]);
+  if (i === screens.length - 1) document.getElementById("final").textContent = answered.filter(a => a === "correct").length;
+  const h = screens[i].querySelector("h1,h2"); if (h && n !== 0) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+back.onclick = () => show(Math.max(0, i - 1));
+next.onclick = () => show(Math.min(screens.length - 1, i + 1));
+
+/* Find: tap overdue rows */
+const fb = document.getElementById("findFb");
+document.querySelectorAll(".row").forEach(r => r.addEventListener("click", () => {
+  if (r.classList.contains("hit")) return;
+  if (r.dataset.od === "1") {
+    r.classList.add("hit"); found++;
+    fb.className = "fb good";
+    fb.textContent = found < 3 ? "Yes, overdue. " + (3 - found) + " more to find." : "All 3 found: Ravi, Priya and Meera. Notice Meera: just 6 days overdue, easy to miss.";
+  } else {
+    r.classList.add("miss");
+    const due = r.querySelector(".due").textContent;
+    fb.className = "fb warn";
+    fb.textContent = due.startsWith("Completed") ? "Not overdue: this one is already completed." : "Not overdue yet: " + due.toLowerCase() + " is still in the future. Due soon, not overdue.";
+    setTimeout(() => r.classList.remove("miss"), 1200);
+  }
+  next.disabled = !gateOpen(screens[i]);
+}));
+
+/* Act: expandable moves */
+document.querySelectorAll(".move > button").forEach(b => b.addEventListener("click", () => {
+  const m = b.parentElement, open = m.classList.toggle("open");
+  b.setAttribute("aria-expanded", open);
+}));
+
+/* Practice */
+function buildQ(box){
+  const q = questions[+box.dataset.q], ex = box.nextElementSibling;
+  box.innerHTML = ""; ex.className = "explain"; ex.textContent = "";
+  q.options.forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = o.t;
+    b.onclick = () => {
+      box.querySelectorAll(".opt").forEach(x => x.disabled = true);
+      b.classList.add(o.k);
+      if (o.k !== "correct") {
+        const c = q.options.findIndex(x => x.k === "correct");
+        box.children[c].classList.add("correct");
+      }
+      answered[+box.dataset.q] = o.k;
+      ex.innerHTML = "<b>" + (o.k === "correct" ? "Well done. " : o.k === "partial" ? "Close, but not the best move. " : "Not this one. ") + "</b>" + o.why;
+      ex.classList.add("show");
+      next.disabled = false;
+    };
+    box.appendChild(b);
+  });
+}
+document.querySelectorAll(".opts").forEach(buildQ);
+
+document.getElementById("restart").onclick = () => {
+  found = 0; answered = [null, null];
+  document.querySelectorAll(".row").forEach(r => r.classList.remove("hit","miss"));
+  fb.textContent = "";
+  document.querySelectorAll(".move").forEach(m => { m.classList.remove("open"); m.querySelector("button").setAttribute("aria-expanded","false"); });
+  document.querySelectorAll(".opts").forEach(buildQ);
+  show(0);
+};
+show(0);
+</script>
+</body>
+</html>
